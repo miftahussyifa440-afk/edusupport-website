@@ -18,7 +18,10 @@
   <h1>Buat akun admin</h1>
   <p class="muted">Website baru dipasang. Buat nama pengguna dan kata sandi untuk masuk ke panel admin. Langkah ini hanya muncul sekali.</p>
   <?php foreach ($errors as $er): ?><div class="alert alert-error" role="alert"><?= e($er) ?></div><?php endforeach; ?>
-  <div class="field"><label for="u">Nama pengguna</label><input id="u" name="username" value="<?= e(input('username')) ?>" autocomplete="username" required autofocus></div>
+  <?php if (!empty($needCode)): ?>
+  <div class="field"><label for="k">Kode pemasangan</label><input id="k" name="kode" value="<?= e(input('kode')) ?>" autocomplete="off" required autofocus><span class="hint">Kode ini diberikan saat website dipasang.</span></div>
+  <?php endif; ?>
+  <div class="field"><label for="u">Nama pengguna</label><input id="u" name="username" value="<?= e(input('username')) ?>" autocomplete="username" required></div>
   <div class="field"><label for="p">Kata sandi (minimal 8 karakter)</label><input id="p" name="password" type="password" autocomplete="new-password" minlength="8" required></div>
   <div class="field"><label for="p2">Ulangi kata sandi</label><input id="p2" name="password2" type="password" autocomplete="new-password" minlength="8" required></div>
   <button class="btn btn-blue btn-block" type="submit">Buat akun &amp; masuk</button>
