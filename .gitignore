@@ -1,7 +1,14 @@
-# Data website — dibuat otomatis di hosting, jangan masuk GitHub
+# Data website - dibuat otomatis di hosting, jangan masuk GitHub
 /storage/
 /uploads/
+# Dibuat otomatis oleh website / cPanel
+/.htaccess
 /app/.htaccess
 /views/.htaccess
+/php.ini
+/.user.ini
+/cgi-bin/
+/.well-known/
+/error_log
 .DS_Store
 Thumbs.db
