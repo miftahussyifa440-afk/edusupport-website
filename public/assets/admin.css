@@ -98,3 +98,46 @@ code{background:#EEF2F5;padding:1px 5px;border-radius:4px}
 .daftar-paket{display:flex;flex-wrap:wrap;gap:16px}
 .kartu-paket{flex:1 1 300px;min-width:0;border:1px solid var(--garis);border-radius:14px;padding:16px;background:#F8FAFB;display:flex;flex-direction:column;gap:12px}
 .kartu-paket .row>label{flex:1 1 120px}
+
+/* ===== notifikasi & konfirmasi (assets/admin-notif.js) ===== */
+.notif-rak{position:fixed;top:20px;right:20px;z-index:1000;display:flex;flex-direction:column;gap:12px;width:min(400px,calc(100vw - 32px));pointer-events:none}
+.notif{pointer-events:auto;position:relative;overflow:hidden;display:flex;align-items:flex-start;gap:12px;background:#fff;border:1px solid var(--garis);border-radius:14px;padding:14px 14px 16px;box-shadow:0 18px 40px rgba(11,34,48,.16),0 2px 6px rgba(11,34,48,.06);animation:notif-masuk .45s cubic-bezier(.2,.9,.3,1.25) both}
+.notif::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--hijau)}
+.notif.gagal::before{background:var(--merah)}
+.notif-ikon{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#DCFCE7;color:var(--hijau);animation:notif-ikon .5s .15s cubic-bezier(.2,.9,.3,1.4) both}
+.notif.gagal .notif-ikon{background:#FEE2E2;color:var(--merah)}
+.notif-ikon svg{width:20px;height:20px}
+.notif-isi{flex:1;min-width:0}
+.notif-isi b{display:block;font-size:15px;margin-bottom:2px}
+.notif-isi p{margin:0;font-size:14px;color:var(--abu);overflow-wrap:anywhere}
+.notif-tutup{flex:none;border:0;background:none;font-size:22px;line-height:1;color:#94A3B0;cursor:pointer;width:28px;height:28px;border-radius:8px}
+.notif-tutup:hover{background:var(--latar);color:var(--teks)}
+.notif-waktu{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--hijau);opacity:.35;transform-origin:left;animation:notif-waktu linear forwards}
+.notif.tahan .notif-waktu{animation-play-state:paused}
+.notif.pergi{animation:notif-keluar .35s ease forwards}
+@keyframes notif-masuk{from{opacity:0;transform:translateX(40px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes notif-keluar{to{opacity:0;transform:translateX(40px);margin-top:-80px}}
+@keyframes notif-ikon{from{transform:scale(0) rotate(-30deg)}to{transform:none}}
+@keyframes notif-waktu{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
+.tanya-latar{position:fixed;inset:0;z-index:1100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(11,34,48,0);backdrop-filter:blur(0);transition:background .22s,backdrop-filter .22s}
+.tanya-latar.buka{background:rgba(11,34,48,.45);backdrop-filter:blur(3px)}
+.tanya{width:min(440px,100%);background:#fff;border-radius:20px;padding:28px 28px 24px;text-align:center;box-shadow:0 30px 70px rgba(11,34,48,.3);opacity:0;transform:translateY(16px) scale(.95);transition:opacity .22s,transform .28s cubic-bezier(.2,.9,.3,1.2)}
+.tanya-latar.buka .tanya{opacity:1;transform:none}
+.tanya-latar.tutup .tanya{opacity:0;transform:scale(.96)}
+.tanya-ikon{width:60px;height:60px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--biru-muda);color:var(--biru);box-shadow:0 0 0 8px #F1F8FD}
+.tanya.bahaya .tanya-ikon{background:#FEE2E2;color:var(--merah);box-shadow:0 0 0 8px #FEF2F2;animation:tanya-goyang .5s .2s ease}
+.tanya-ikon svg{width:28px;height:28px}
+.tanya h2{margin:0 0 8px;font-size:20px;overflow-wrap:anywhere}
+.tanya p{margin:0;color:var(--abu);font-size:14.5px;line-height:1.6}
+.tanya-tombol{display:flex;gap:10px;margin-top:24px}
+.tanya-tombol .btn{flex:1}
+.btn.merah-penuh{background:var(--merah);color:#fff}
+.btn.merah-penuh:hover{background:#991B1B}
+body.ada-tanya{overflow:hidden}
+@keyframes tanya-goyang{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}50%{transform:rotate(8deg)}75%{transform:rotate(-4deg)}}
+
+button.memuat{cursor:progress;opacity:.85}
+.putar{width:16px;height:16px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;display:inline-block;animation:putar .7s linear infinite;flex:none}
+@keyframes putar{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.notif,.notif-ikon,.tanya,.tanya-ikon,.tanya-latar{animation:none!important;transition:none!important}}

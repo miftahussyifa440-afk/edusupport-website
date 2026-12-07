@@ -48,7 +48,7 @@
       var daftar = el('div', { class: 'daftar-tautan' });
       (k.tautan || []).forEach(function (t) { daftar.appendChild(barisTautan(t)); });
       var box = el('div', { class: 'kolom' }, [
-        el('div', { class: 'baris-atas' }, [judul, el('button', { type: 'button', class: 'btn merah kecil', text: 'Hapus kolom', onclick: function () { if (confirm('Hapus kolom ini?')) { box.remove(); } } })]),
+        el('div', { class: 'baris-atas' }, [judul, el('button', { type: 'button', class: 'btn merah kecil', text: 'Hapus kolom', onclick: function () { window.tanya({ judul: 'Hapus kolom ini?', tombol: 'Ya, hapus' }).then(function (ya) { if (ya) { box.remove(); } }); } })]),
         daftar,
         el('button', { type: 'button', class: 'btn garis kecil', text: '+ Tambah tautan', onclick: function () { daftar.appendChild(barisTautan({ teks: 'Tautan baru', tujuan: '/' })); } })
       ]);
@@ -115,7 +115,7 @@
           el('b', { text: 'Paket' }), el('span', { style: 'flex:1' }),
           el('button', { type: 'button', class: 'btn garis kecil', 'aria-label': 'Geser ke kiri', text: '←', onclick: function () { if (box.previousElementSibling) { dp.insertBefore(box, box.previousElementSibling); } } }),
           el('button', { type: 'button', class: 'btn garis kecil', 'aria-label': 'Geser ke kanan', text: '→', onclick: function () { if (box.nextElementSibling) { dp.insertBefore(box.nextElementSibling, box); } } }),
-          el('button', { type: 'button', class: 'btn merah kecil', text: 'Hapus', onclick: function () { if (confirm('Hapus paket ini?')) { box.remove(); } } })
+          el('button', { type: 'button', class: 'btn merah kecil', text: 'Hapus', onclick: function () { window.tanya({ judul: 'Hapus paket ini?', tombol: 'Ya, hapus' }).then(function (ya) { if (ya) { box.remove(); } }); } })
         ]),
         field('Nama paket', nama), field('Keterangan singkat', ket),
         el('div', { class: 'row' }, [field('Harga', harga), field('Satuan (opsional)', satuan)]),
@@ -139,7 +139,7 @@
           unggulan: b.querySelector('.p-ung').checked, pita: b.querySelector('.p-pita').value.trim(), tombol: b.querySelector('.p-tombol').value.trim()
         });
       });
-      if (!data.length) { ev.preventDefault(); alert('Minimal harus ada satu paket.'); return; }
+      if (!data.length) { ev.preventDefault(); (window.notif ? window.notif('error', 'Minimal harus ada satu paket.') : alert('Minimal harus ada satu paket.')); return; }
       document.getElementById('paket-json').value = JSON.stringify(data);
     });
   }

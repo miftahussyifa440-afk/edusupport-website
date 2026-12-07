@@ -58,12 +58,12 @@
   fileIn.addEventListener('change', function () {
     var f = fileIn.files[0];
     if (!f) { return; }
-    if (f.size > 15 * 1024 * 1024) { alert('Ukuran file maksimal 15 MB.'); return; }
+    if (f.size > 15 * 1024 * 1024) { (window.notif ? window.notif('error', 'Ukuran file maksimal 15 MB.') : alert('Ukuran file maksimal 15 MB.')); return; }
     var r = new FileReader();
     r.onload = function () {
       var i = new Image();
       i.onload = function () {
-        if (i.width < 300) { alert('Gambar terlalu kecil. Lebar minimal 300 piksel, disarankan 1000 piksel.'); return; }
+        if (i.width < 300) { (window.notif ? window.notif('error', 'Gambar terlalu kecil. Lebar minimal 300 piksel, disarankan 1000 piksel.') : alert('Gambar terlalu kecil.')); return; }
         img = i; zoom.value = 100; center();
         if (lama) { lama.hidden = true; }
         kosong.hidden = true; canvas.hidden = false; atur.hidden = false;
