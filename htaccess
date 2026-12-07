@@ -1,0 +1,42 @@
+# Website Penerbit EduSupport
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Validasi SSL (AutoSSL / Let's Encrypt) jangan diganggu
+  RewriteRule ^\.well-known/ - [L]
+
+  # Paksa HTTPS — aktifkan (hapus tanda #) setelah sertifikat SSL terpasang
+  # RewriteCond %{HTTPS} !=on
+  # RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  # RewriteCond %{HTTP_HOST} ^(www\.)?cvedusupport\.com$ [NC]
+  # RewriteRule ^ https://www.cvedusupport.com%{REQUEST_URI} [L,R=301]
+
+  # cvedusupport.com → www.cvedusupport.com
+  RewriteCond %{HTTP_HOST} ^cvedusupport\.com$ [NC]
+  RewriteCond %{HTTPS} =on
+  RewriteRule ^ https://www.cvedusupport.com%{REQUEST_URI} [L,R=301]
+  RewriteCond %{HTTP_HOST} ^cvedusupport\.com$ [NC]
+  RewriteRule ^ http://www.cvedusupport.com%{REQUEST_URI} [L,R=301]
+
+  # Folder sistem tidak boleh dibuka dari internet
+  RewriteRule ^(app|views|storage)(/|$) - [F,L]
+  RewriteRule (^|/)\.(git|env) - [F,L]
+  RewriteRule ^(README\.md|\.gitignore)$ - [F,L]
+
+  # File & folder yang ada dilayani langsung, sisanya ke index.php
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 30 days"
+  ExpiresByType application/javascript "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+</IfModule>

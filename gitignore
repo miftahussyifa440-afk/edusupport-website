@@ -1,0 +1,7 @@
+# Data website — dibuat otomatis di hosting, jangan masuk GitHub
+/storage/
+/uploads/
+/app/.htaccess
+/views/.htaccess
+.DS_Store
+Thumbs.db
