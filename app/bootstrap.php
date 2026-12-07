@@ -43,6 +43,24 @@ if (!is_file(UPLOADS . '/.htaccess')) {
 }
 ini_set('error_log', STORAGE . '/logs/php-error.log');
 
+// Aturan server (.htaccess) dibuat/diperbarui otomatis dari app/htaccess.txt.
+// Baris lain di .htaccess (mis. tambahan dari cPanel) tetap dipertahankan.
+(function () {
+    $tpl = APP . '/htaccess.txt';
+    $file = ROOT . '/.htaccess';
+    if (!is_file($tpl)) {
+        return;
+    }
+    $block = trim((string)file_get_contents($tpl));
+    $cur = is_file($file) ? (string)file_get_contents($file) : '';
+    if (strpos($cur, $block) !== false) {
+        return;
+    }
+    $rest = trim(preg_replace('/# BEGIN EduSupport.*?# END EduSupport\R?/s', '', $cur));
+    @file_put_contents($file, $block . "\n" . ($rest !== '' ? "\n" . $rest . "\n" : ''));
+})();
+
+
 require APP . '/helpers.php';
 require APP . '/store.php';
 require APP . '/defaults.php';
