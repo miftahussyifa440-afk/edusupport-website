@@ -15,11 +15,11 @@ JSON di folder `storage/` di hosting, dan bisa disalin otomatis ke Google Sheet
 
 ## Memasang di cPanel (Arenhost)
 
-1. **Domains** → tambahkan `cvedusupport.com`, catat folder dokumennya (mis. `/home/USER/cvedusupport.com`).
-   Folder itu harus kosong.
-2. **Git™ Version Control** → *Create* → aktifkan *Clone a Repository*:
+1. **Git™ Version Control** → *Create* → aktifkan *Clone a Repository*:
    - Clone URL: `https://github.com/miftahussyifa440-afk/edusupport-website.git`
-   - Repository Path: folder dokumen domain tadi
+   - Repository Path: `cvedusupport.com` (folder baru di home, mis. `/home/USER/cvedusupport.com`)
+2. **Domains** → *Create A New Domain* → `cvedusupport.com`, matikan *Share document root*,
+   isi Document Root dengan folder yang sama (`cvedusupport.com`).
 3. Buka `https://www.cvedusupport.com/admin` dan buat akun admin (langkah ini hanya muncul sekali).
 4. Isi **Pengaturan → Footer** (alamat, WhatsApp, email) dan **Pengaturan → Umum** (harga paket, angka pencapaian).
 
@@ -63,7 +63,10 @@ Setelah itu tab **Buku**, **Naskah**, **Pesanan**, dan **Artikel** diperbarui ot
 | `/keranjang` | Keranjang & pesanan |
 | `/admin` | Panel admin |
 
-## Mengaktifkan HTTPS wajib
+## HTTPS & file .htaccess
 
-Setelah sertifikat SSL aktif (cPanel → SSL/TLS Status → AutoSSL), hapus tanda `#` pada 4 baris
-"Paksa HTTPS" di file `.htaccess`.
+- File `.htaccess` di folder utama **dibuat otomatis** oleh website dari `app/htaccess.txt`
+  (tidak disimpan di GitHub), jadi tambahan dari cPanel tidak mengganggu *Update from Remote*.
+  Ubah aturan server lewat `app/htaccess.txt`.
+- Setelah sertifikat SSL aktif (cPanel → SSL/TLS Status → AutoSSL), nyalakan
+  **Force HTTPS Redirect** untuk `cvedusupport.com` di cPanel → Domains.
