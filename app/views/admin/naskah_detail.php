@@ -56,5 +56,12 @@ $files = array_filter([
       <?php foreach ($files as $label => $id): ?><a class="btn garis" href="<?= e(Drive::fileUrl($id)) ?>" target="_blank" rel="noopener"><?= e($label) ?></a><?php endforeach; ?>
       <?php if ($n['folder_drive_id']): ?><a href="<?= e(Drive::folderUrl($n['folder_drive_id'])) ?>" target="_blank" rel="noopener">Buka folder naskah ini</a><?php endif; ?>
     </section>
+    <form class="card" method="post" action="<?= e(url('/admin/naskah/hapus')) ?>" onsubmit="return confirm('Hapus resi <?= e($n['resi']) ?>? Penulis tidak bisa melacaknya lagi.')">
+      <?= csrf_field() ?><input type="hidden" name="resi" value="<?= e($n['resi']) ?>">
+      <h2>Hapus resi</h2>
+      <p class="muted" style="margin:0">Data naskah dan riwayat tahapnya dihapus dari database. Nomor resi ini tidak bisa dilacak lagi.</p>
+      <label class="cek-baris"><input type="checkbox" name="hapus_berkas" value="1" checked><span>Pindahkan folder berkasnya ke sampah Google Drive</span></label>
+      <div class="btns"><button class="btn merah" type="submit">Hapus resi ini</button></div>
+    </form>
   </aside>
 </div>

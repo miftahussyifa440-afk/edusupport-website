@@ -25,7 +25,8 @@
         <td><?= e(str_replace('Paket ', '', $n['paket'])) ?></td>
         <td style="white-space:nowrap"><?= e(date('d/m/Y', strtotime($n['tanggal_kirim']))) ?></td>
         <td><span class="status <?= $n['tahap'] === 'Selesai' ? 'ok' : 'proses' ?>"><?= e($n['tahap']) ?></span></td>
-        <td><a href="<?= e(url('/admin/naskah/lihat?resi=' . rawurlencode($n['resi']))) ?>" style="font-weight:700">Buka</a></td>
+        <td style="white-space:nowrap"><a href="<?= e(url('/admin/naskah/lihat?resi=' . rawurlencode($n['resi']))) ?>" style="font-weight:700">Buka</a>
+          <form method="post" action="<?= e(url('/admin/naskah/hapus')) ?>" style="display:inline;margin-left:14px" onsubmit="return confirm('Hapus resi <?= e($n['resi']) ?>? Penulis tidak bisa melacaknya lagi, dan folder berkasnya dipindah ke sampah Google Drive.')"><?= csrf_field() ?><input type="hidden" name="resi" value="<?= e($n['resi']) ?>"><input type="hidden" name="hapus_berkas" value="1"><button type="submit" style="background:none;border:0;padding:0;color:#B42318;font:inherit;font-weight:700;cursor:pointer">Hapus</button></form></td>
       </tr>
     <?php endforeach; ?>
     </tbody>
