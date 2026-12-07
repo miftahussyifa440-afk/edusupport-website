@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title><?= e($title ?? 'Admin') ?> · Admin EduSupport</title>
-<link rel="stylesheet" href="<?= e(url('assets/admin.css')) ?>?v=5">
+<link rel="stylesheet" href="<?= e(url('assets/admin.css')) ?>?v=6">
 <link rel="icon" href="<?= e(url('assets/favicon.ico')) ?>?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="<?= e(url('assets/favicon-32.png')) ?>?v=2">
 </head>
@@ -32,5 +32,6 @@
 <?= $content ?>
 </main>
 </div>
+<script src="<?= e(url('assets/admin-notif.js')) ?>?v=1"></script>
 </body>
 </html>

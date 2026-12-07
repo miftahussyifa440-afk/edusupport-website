@@ -59,7 +59,7 @@ $template = $g('link_template_surat');
   <div class="btns"><button class="btn" type="submit">Simpan paket</button><a class="btn garis" href="<?= e(url('/#paket')) ?>" target="_blank" rel="noopener">Lihat di beranda</a></div>
 </form>
 <script>window.PAKET = <?= json_encode(Site::packages(), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>;</script>
-<script src="<?= e(url('assets/admin-form.js')) ?>?v=2"></script>
+<script src="<?= e(url('assets/admin-form.js')) ?>?v=3"></script>
 <?php else: ?>
 <form method="post" action="<?= e(url('/admin/pengaturan?tab=footer')) ?>" id="form-footer" style="display:flex;flex-direction:column;gap:24px">
   <?= csrf_field() ?><input type="hidden" name="bagian" value="footer"><input type="hidden" name="footer_kolom" id="footer-json">
@@ -85,5 +85,5 @@ $template = $g('link_template_surat');
 window.FOOTER = <?= json_encode(Site::json('footer_kolom'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>;
 window.TUJUAN = <?= json_encode(Site::linkTargets(), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>;
 </script>
-<script src="<?= e(url('assets/admin-form.js')) ?>?v=2"></script>
+<script src="<?= e(url('assets/admin-form.js')) ?>?v=3"></script>
 <?php endif; ?>

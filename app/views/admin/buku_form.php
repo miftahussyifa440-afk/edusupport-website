@@ -70,7 +70,7 @@ $ukuran = $v('ukuran_buku', 'A5');
   </div>
 </form>
 <?php if ($isEdit): ?>
-<form id="form-hapus" method="post" action="<?= e(url('/admin/buku/hapus')) ?>" onsubmit="return confirm('Hapus buku ini dari website? Kover di Drive dipindah ke sampah Drive.')"><?= csrf_field() ?><input type="hidden" name="id" value="<?= e($book['id']) ?>"></form>
+<form id="form-hapus" method="post" action="<?= e(url('/admin/buku/hapus')) ?>" data-konfirmasi="Buku hilang dari toko buku. Kovernya dipindah ke sampah Google Drive (bisa dipulihkan 30 hari)." data-judul="Hapus buku ini?" data-tombol="Ya, hapus buku" data-proses="Menghapus buku…"><?= csrf_field() ?><input type="hidden" name="id" value="<?= e($book['id']) ?>"></form>
 <?php endif; ?>
 <script>window.BASE_HOST = <?= json_encode(preg_replace('#^https?://#', '', BASE_URL)) ?>; window.SLUG_TETAP = <?= json_encode($isEdit ? $book['slug'] : null) ?>; window.JUDUL_AWAL = <?= json_encode($book['judul'] ?? '') ?>;</script>
-<script src="<?= e(url('assets/admin-buku.js')) ?>?v=1"></script>
+<script src="<?= e(url('assets/admin-buku.js')) ?>?v=2"></script>

@@ -36,5 +36,5 @@ $labels = ['Kiat', 'Panduan', 'Berita', 'Pengumuman'];
     </div>
   </aside>
 </form>
-<?php if ($isEdit): ?><form id="form-hapus" method="post" action="<?= e(url('/admin/blog/hapus')) ?>" onsubmit="return confirm('Hapus artikel ini? Gambar sampulnya tetap ada di Drive.')"><?= csrf_field() ?><input type="hidden" name="id" value="<?= e($a['id']) ?>"></form><?php endif; ?>
-<script src="<?= e(url('assets/admin-form.js')) ?>?v=1"></script>
+<?php if ($isEdit): ?><form id="form-hapus" method="post" action="<?= e(url('/admin/blog/hapus')) ?>" data-konfirmasi="Artikel hilang dari website. Gambar sampulnya tetap tersimpan di Google Drive." data-judul="Hapus artikel ini?" data-tombol="Ya, hapus artikel" data-proses="Menghapus artikel…"><?= csrf_field() ?><input type="hidden" name="id" value="<?= e($a['id']) ?>"></form><?php endif; ?>
+<script src="<?= e(url('assets/admin-form.js')) ?>?v=3"></script>

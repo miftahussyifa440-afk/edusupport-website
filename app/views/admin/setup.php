@@ -60,7 +60,7 @@ $badge = fn(bool $ok) => '<span class="status' . ($ok ? ' ok' : '') . '">' . ($o
       <p class="muted" style="margin:0">Terhubung<?= Store::get('google_email') ? ' dengan akun <strong>' . e(Store::get('google_email')) . '</strong>' : '' ?>. Website hanya bisa membuka file dan folder yang dibuatnya sendiri, bukan seluruh isi Drive.</p>
       <div class="btns">
         <a class="btn garis" href="<?= e(url('/admin/google/connect')) ?>">Hubungkan ulang</a>
-        <form method="post" action="<?= e(url('/admin/google/putus')) ?>" onsubmit="return confirm('Putus koneksi Google Drive? Website tidak bisa membaca data sampai dihubungkan lagi.')"><?= csrf_field() ?><button class="btn merah" type="submit">Putus koneksi</button></form>
+        <form method="post" action="<?= e(url('/admin/google/putus')) ?>" data-konfirmasi="Website tidak bisa membaca data buku, blog, dan naskah sampai Google Drive dihubungkan lagi." data-judul="Putus koneksi Google Drive?" data-tombol="Ya, putuskan" data-proses="Memutus koneksi…"><?= csrf_field() ?><button class="btn merah" type="submit">Putus koneksi</button></form>
       </div>
     <?php elseif ($steps['google_client']): ?>
       <p class="muted" style="margin:0">Masuk dengan akun Google milik EduSupport. Jika muncul peringatan "Google hasn't verified this app", pilih <strong>Advanced → Go to … (unsafe)</strong>. Itu wajar untuk aplikasi milik sendiri.</p>

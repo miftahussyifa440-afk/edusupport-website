@@ -37,6 +37,6 @@ $jenis = $v('jenis', 'teks');
     <button class="btn" type="submit">Simpan halaman</button>
   </div>
 </form>
-<?php if ($isEdit): ?><form id="form-hapus" method="post" action="<?= e(url('/admin/halaman/hapus')) ?>" onsubmit="return confirm('Hapus halaman ini? Link yang mengarah ke sini akan menampilkan halaman tidak ditemukan.')"><?= csrf_field() ?><input type="hidden" name="id" value="<?= e($p['id']) ?>"></form><?php endif; ?>
+<?php if ($isEdit): ?><form id="form-hapus" method="post" action="<?= e(url('/admin/halaman/hapus')) ?>" data-konfirmasi="Link yang mengarah ke halaman ini akan menampilkan &quot;halaman tidak ditemukan&quot;." data-judul="Hapus halaman ini?" data-tombol="Ya, hapus halaman" data-proses="Menghapus halaman…"><?= csrf_field() ?><input type="hidden" name="id" value="<?= e($p['id']) ?>"></form><?php endif; ?>
 <script>window.FAQ = <?= json_encode(array_values($faq), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>;</script>
-<script src="<?= e(url('assets/admin-form.js')) ?>?v=1"></script>
+<script src="<?= e(url('assets/admin-form.js')) ?>?v=3"></script>
