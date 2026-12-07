@@ -163,6 +163,34 @@ if ($path === '/admin/naskah') {
     exit;
 }
 
+if ($path === '/admin/naskah/hapus' && $post) {
+    $n = Naskah::find((string) ($_POST['resi'] ?? ''));
+    if (!$n) {
+        flash('error', 'Nomor resi tidak ditemukan.');
+        redirect('/admin/naskah');
+    }
+    try {
+        Db::delete('Naskah', 'resi', $n['resi']);
+        for ($i = 0; $i < 50 && Db::delete('Riwayat_Resi', 'resi', $n['resi']); $i++) {
+            // hapus semua riwayat tahap resi ini
+        }
+        $pesan = 'Resi ' . $n['resi'] . ' ("' . $n['judul'] . '") dihapus.';
+        if (!empty($_POST['hapus_berkas']) && $n['folder_drive_id']) {
+            try {
+                Drive::trash($n['folder_drive_id']);
+                $pesan .= ' Folder berkasnya dipindah ke sampah Google Drive (bisa dipulihkan 30 hari).';
+            } catch (Throwable $e) {
+                $pesan .= ' Folder berkas di Drive tidak bisa dipindah ke sampah, hapus manual bila perlu.';
+            }
+        }
+        Db::insert('Log', ['waktu' => Db::now(), 'admin' => Auth::user(), 'aksi' => 'hapus resi', 'detail' => $n['resi'] . ' - ' . $n['judul']]);
+        flash('ok', $pesan);
+    } catch (Throwable $e) {
+        flash('error', 'Gagal menghapus: ' . $e->getMessage());
+    }
+    redirect('/admin/naskah');
+}
+
 if ($path === '/admin/naskah/lihat') {
     $n = Naskah::find((string) ($_GET['resi'] ?? ''));
     if (!$n) {
