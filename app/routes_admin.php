@@ -80,8 +80,15 @@ function admin_view(string $tpl, array $vars = []): void
 function admin_setup(): void
 {
     $errors = [];
+    // Kode pemasangan (opsional): bila file storage/setup-code.txt ada, akun admin
+    // hanya bisa dibuat oleh orang yang tahu kode di dalamnya.
+    $codeFile = STORAGE . '/setup-code.txt';
+    $needCode = is_file($codeFile);
     if (is_post()) {
         require_csrf();
+        if ($needCode && !hash_equals(strtoupper(trim((string)file_get_contents($codeFile))), strtoupper(trim((string)input('kode'))))) {
+            $errors[] = 'Kode pemasangan salah.';
+        }
         $u = (string)input('username');
         $p = (string)($_POST['password'] ?? '');
         $p2 = (string)($_POST['password2'] ?? '');
@@ -96,13 +103,14 @@ function admin_setup(): void
         }
         if (!$errors && settings()['admin']['password_hash'] === '') {
             save_settings(['admin' => ['username' => $u, 'password_hash' => password_hash($p, PASSWORD_DEFAULT)]]);
+            @unlink($codeFile);
             session_regenerate_id(true);
             $_SESSION['admin'] = $u;
             flash('ok', 'Akun admin dibuat. Selamat datang di panel admin EduSupport.');
             redirect('admin');
         }
     }
-    view('admin/setup', ['errors' => $errors]);
+    view('admin/setup', ['errors' => $errors, 'needCode' => $needCode]);
 }
 
 function login_attempts(): array
