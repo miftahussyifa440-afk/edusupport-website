@@ -38,7 +38,10 @@ $ukuran = $v('ukuran_buku', 'A5');
     <section class="card">
       <h2>Data buku</h2>
       <label>Judul buku<input type="text" name="judul" id="judul" value="<?= e($v('judul')) ?>" required maxlength="200"></label>
-      <div class="copy" style="flex-direction:column;align-items:flex-start;gap:2px"><span class="muted" style="font-weight:500">Link buku (otomatis dari judul)</span><span id="link-pratinjau"><?= e(preg_replace('#^https?://#', '', BASE_URL)) ?>/<?= e($book['slug'] ?? Slug::make($v('judul', ''))) ?></span></div>
+      <label>Link buku
+        <span style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span class="muted" style="font-weight:500"><?= e(preg_replace('#^https?://#', '', BASE_URL)) ?>/</span><input type="text" name="slug" id="slug" value="<?= e($v('slug', $book['slug'] ?? '')) ?>" maxlength="150" placeholder="otomatis dari judul" autocomplete="off" style="flex:1 1 240px"></span>
+        <small class="muted" style="font-weight:500">Huruf kecil, angka, dan tanda hubung. Kosongkan agar dibuat otomatis dari judul. Isi sama dengan link di Perpusnas.</small>
+      </label>
       <div class="row">
         <label>Nama penulis<input type="text" name="penulis" value="<?= e($v('penulis')) ?>" required maxlength="200"></label>
         <label>ISBN <span class="muted" style="font-weight:500">(opsional)</span><input type="text" name="isbn" value="<?= e($v('isbn')) ?>" maxlength="60" placeholder="978-623-xxxx-xx-x atau Dalam proses" list="isbn-saran"><datalist id="isbn-saran"><option value="Dalam proses"><option value="Dalam pengajuan Perpusnas"></datalist><small class="muted" style="font-weight:500">Boleh dikosongkan atau diisi keterangan, misalnya "Dalam proses".</small></label>
@@ -73,4 +76,4 @@ $ukuran = $v('ukuran_buku', 'A5');
 <form id="form-hapus" method="post" action="<?= e(url('/admin/buku/hapus')) ?>" data-konfirmasi="Buku hilang dari toko buku. Kovernya dipindah ke sampah Google Drive (bisa dipulihkan 30 hari)." data-judul="Hapus buku ini?" data-tombol="Ya, hapus buku" data-proses="Menghapus buku…"><?= csrf_field() ?><input type="hidden" name="id" value="<?= e($book['id']) ?>"></form>
 <?php endif; ?>
 <script>window.BASE_HOST = <?= json_encode(preg_replace('#^https?://#', '', BASE_URL)) ?>; window.SLUG_TETAP = <?= json_encode($isEdit ? $book['slug'] : null) ?>; window.JUDUL_AWAL = <?= json_encode($book['judul'] ?? '') ?>;</script>
-<script src="<?= e(url('assets/admin-buku.js')) ?>?v=2"></script>
+<script src="<?= e(url('assets/admin-buku.js')) ?>?v=3"></script>
