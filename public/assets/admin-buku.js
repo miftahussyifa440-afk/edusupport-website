@@ -1,15 +1,21 @@
 /* Admin → Buku: link otomatis dari judul + potong/atur kover sebelum diunggah */
 (function () {
   var judul = document.getElementById('judul');
-  var linkEl = document.getElementById('link-pratinjau');
   function slugify(t) {
     var s = (t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
       .replace(/[^a-z0-9\s-]/g, '').trim().replace(/[\s-]+/g, '-').replace(/^-+|-+$/g, '');
     return s || 'judul-buku';
   }
+  var slugEl = document.getElementById('slug');
+  var slugManual = !!(slugEl && slugEl.value.trim() !== '');
   function updateLink() {
-    var slug = (window.SLUG_TETAP && judul.value.trim() === window.JUDUL_AWAL.trim()) ? window.SLUG_TETAP : slugify(judul.value);
-    linkEl.textContent = window.BASE_HOST + '/' + slug + (window.SLUG_TETAP && slug !== window.SLUG_TETAP ? '  (link berubah karena judul diubah)' : '');
+    // Buku baru: link mengikuti judul sampai diubah manual. Buku lama: link tetap.
+    if (!slugEl || slugManual || window.SLUG_TETAP) { return; }
+    slugEl.value = slugify(judul.value);
+  }
+  if (slugEl) {
+    slugEl.addEventListener('input', function () { slugManual = slugEl.value.trim() !== ''; });
+    slugEl.addEventListener('blur', function () { if (slugEl.value.trim() !== '') { slugEl.value = slugify(slugEl.value); } });
   }
   judul.addEventListener('input', updateLink);
 
