@@ -552,10 +552,26 @@ if ($path === '/admin/buku/tambah' || $path === '/admin/buku/edit') {
         if ($in['tampil_terbaru'] === Db::YA) {
             $in['tampil_toko'] = Db::YA;
         }
+        // Link buku boleh diisi manual (mis. agar sama dengan link yang didaftarkan ke Perpusnas).
+        $slugManual = trim((string) ($_POST['slug'] ?? ''));
+        $slugPilihan = '';
+        if ($slugManual !== '') {
+            $slugPilihan = Slug::make($slugManual);
+            $dipakai = array_flip(array_filter(Site::takenSlugs(), fn($s) => $s !== '' && $s !== ($book['slug'] ?? '')));
+            if (in_array($slugPilihan, RESERVED_SLUGS, true)) {
+                $errors[] = 'Link "' . $slugPilihan . '" dipakai sistem. Pilih link lain.';
+            } elseif (isset($dipakai[$slugPilihan])) {
+                $errors[] = 'Link "' . $slugPilihan . '" sudah dipakai buku atau halaman lain.';
+            }
+        }
         if (!$errors) {
             try {
                 $titleChanged = !$book || trim($book['judul']) !== $in['judul'];
-                $in['slug'] = $titleChanged ? Slug::unique($in['judul'], Site::takenSlugs(), $book['slug'] ?? '') : $book['slug'];
+                if ($slugPilihan !== '') {
+                    $in['slug'] = $slugPilihan;
+                } else {
+                    $in['slug'] = $titleChanged ? Slug::unique($in['judul'], Site::takenSlugs(), $book['slug'] ?? '') : $book['slug'];
+                }
                 if (!empty($_POST['kover'])) {
                     $in += Cover::save((string) $_POST['kover'], $in['slug'], $book);
                 }
@@ -580,7 +596,7 @@ if ($path === '/admin/buku/tambah' || $path === '/admin/buku/edit') {
         foreach ($errors as $er) {
             flash('error', $er);
         }
-        $old = $in;
+        $old = $in + ['slug' => $slugManual];
     }
     view('admin/buku_form', ['title' => $book ? 'Edit buku' : 'Tambah buku', 'book' => $book, 'kats' => Site::categories(), 'old' => $old], 'admin/layout');
     exit;
